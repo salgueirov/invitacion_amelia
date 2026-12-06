@@ -47,7 +47,7 @@ html, body {
   inset: 0;
   overflow: hidden;
   /* degradado de fondo del diseño: #cf56b5 → #7f2171 → #500f49 (solo asoma en la esquina inferior izquierda) */
-  background: linear-gradient(159.6deg, #cf56b5 653px, #7f2171 748px, #500f49 824px);
+  background: #ffffff;
   visibility: hidden;
   opacity: 0;
   transform: scale(.96);
