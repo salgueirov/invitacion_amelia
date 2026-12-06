@@ -498,23 +498,3 @@ body {
   flex-shrink: 0;
 }
 
-/* Footer fijo en la parte inferior de la pantalla */
-.fixed-footer {
-  position: fixed;
-  z-index: 20;
-  left: 0;
-  bottom: 0;
-  width: 100%;
-  height: 40px;
-
-  display: flex;
-  align-items: center;
-  justify-content: center;
-
-  background: #fff;
-  color: #37002f;
-
-  font: 400 14px/19px "Abyssinica SIL",
-        "Noto Serif Ethiopic", Georgia, serif;
-  white-space: nowrap;
-}
