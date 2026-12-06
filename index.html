@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Invitación</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Abyssinica+SIL&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<div class="viewport" id="viewport">
+  <main class="canvas" id="canvas">
+
+    <!-- Pantalla 2: datos del evento (se revela al abrir el sello) -->
+    <section class="invitation">
+
+      <img class="abs img-fondo" src="assets/patron-fondo.png" alt="">
+
+      <div class="oval"></div>
+
+      <div class="emblema">
+        <img class="emblema__img" src="assets/emblema.png" alt="Amelia, 6 años">
+        <img class="emblema__sheen" src="assets/emblema.png" alt="" aria-hidden="true"> <!-- brillo que cruza el emblema -->
+      </div>
+
+      <img class="abs img-alfombra" src="assets/alfombra.png" alt="">
+      <div class="lamps lamps--izq" aria-hidden="true">
+        <img class="abs lamp lamp--grande"  src="assets/lampara.png" alt="">
+        <img class="abs lamp lamp--mediana" src="assets/lampara.png" alt="">
+        <img class="abs lamp lamp--chica"   src="assets/lampara.png" alt="">
+      </div>
+      <div class="lamps lamps--der" aria-hidden="true">
+        <img class="abs lamp lamp--grande"  src="assets/lampara.png" alt="">
+        <img class="abs lamp lamp--mediana" src="assets/lampara.png" alt="">
+        <img class="abs lamp lamp--chica"   src="assets/lampara.png" alt="">
+      </div>
+
+      <!-- Destellos mágicos -->
+      <div class="sparkles" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+      <div class="txt txt--date"><span class="ln">13</span><span class="ln">Dic</span></div>
+      <div class="txt txt--place"><span class="ln">pelotero</span><span class="ln">dulces sueños</span></div>
+      <div class="txt txt--time"><span class="ln">14:30</span><span class="ln">18:00</span></div>
+      <div class="vline vline--1"></div>
+      <div class="vline vline--2"></div>
+
+      <!-- Confirmar asistencia: el enlace de WhatsApp lo arma script.js con el número de INVITACION.whatsapp -->
+      <a class="btn btn--asistencia" href="#" aria-label="Confirmar asistencia por WhatsApp">
+        <img class="ring" src="assets/boton-asistencia.svg" alt="">
+        <svg viewBox="-54 -54 108 108" aria-hidden="true">
+          <defs><path id="arc-asistencia" d="M -21.0 -36.37 A 42 42 0 0 1 27.0 32.17"/></defs>
+          <text><textPath href="#arc-asistencia" textLength="120" lengthAdjust="spacing">confirmar asistencia</textPath></text>
+        </svg>
+      </a>
+
+      <!-- Ubicación: Av. Cornelio Saavedra y Ramón Lista, Pico Truncado -->
+      <a class="btn btn--ubicacion" href="https://www.google.com/maps/place/Av.+Cornelio+Saavedra+%26,+Z9015+Pico+Truncado,+Santa+Cruz/@-46.7995949,-67.9712273,19.32z/data=!4m15!1m8!3m7!1s0xbde8a49fe82ea657:0x55365840526a39ec!2sC.+Ram%C3%B3n+Lista+%26+Av.+Cornelio+Saavedra,+Z9015+Pico+Truncado,+Santa+Cruz!3b1!8m2!3d-46.7995932!4d-67.9708337!16s%2Fg%2F11f2xxyjn5!3m5!1s0xbde8a49fe817e5e1:0xe3aa028e78cfc41e!8m2!3d-46.7996227!4d-67.970936!16s%2Fg%2F11mtn1fvcz?entry=ttu&amp;g_ep=EgoyMDI2MTIwMi4wIKXMDSoASAFQAw%3D%3D" target="_blank" rel="noopener noreferrer" aria-label="Ver ubicación en Google Maps">
+        <img class="ring" src="assets/boton-ubicacion.svg" alt="">
+        <svg viewBox="-54 -54 108 108" aria-hidden="true">
+          <defs><path id="arc-ubicacion" d="M -5.85 -41.59 A 42 42 0 0 1 39.94 12.98"/></defs>
+          <text><textPath href="#arc-ubicacion" textLength="82" lengthAdjust="spacing">ver ubicacion</textPath></text>
+        </svg>
+      </a>
+
+      <img class="abs img-jasmine" src="assets/jasmine.png" alt="">
+
+      <div class="footer-bar"></div>
+      <div class="footer-txt">hecho con &lt;3 por multifacett</div>
+    </section>
+
+    <!-- Hoja izquierda: patrón + línea dorada + sombra -->
+    <div class="panel panel--left" aria-hidden="true">
+      <img src="assets/patron-izquierda.png" alt="">
+    </div>
+
+    <!-- Hoja derecha: turquesa + mezquita -->
+    <div class="panel panel--right" aria-hidden="true">
+      <img src="assets/mezquita.png" alt="">
+    </div>
+
+    <!-- Sello + texto curvo -->
+    <div class="seal-wrap">
+      <button class="seal" id="seal" type="button" aria-label="Abrir la invitación">
+        <img src="assets/sello.png" alt="">
+      </button>
+
+      <svg class="curved" viewBox="0 0 138 134" aria-hidden="true">
+        <defs>
+          <!-- arco de radio 61 centrado en el sello, de 10° a 112° en sentido horario -->
+          <path id="arc" d="M 80.59 6.93 A 61 61 0 0 1 126.56 89.85"/>
+        </defs>
+        <text>
+          <textPath href="#arc" textLength="104" lengthAdjust="spacing">click aqui para abrir</textPath>
+        </text>
+      </svg>
+    </div>
+
+  </main>
+</div>
+
+  <!-- Canción de la invitación: suena al tocar el sello. Guardá el archivo como assets/aladdin.mp3 -->
+  <audio id="musica" src="assets/aladdin.mp3" preload="auto" loop></audio>
+
+<script src="script.js"></script>
+</body>
+</html>
