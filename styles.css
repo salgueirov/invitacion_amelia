@@ -1,9 +1,4 @@
-/*
-  Lienzo de diseño: iPhone 17, 402 × 874 px (Figma nodo 8:3).
-  Todo se posiciona con las coordenadas del diseño y el lienzo entero
-  se escala para entrar en cualquier pantalla.
-  Los colores marcados (≈) están estimados: reemplazalos por los de Figma si querés el valor exacto.
-*/
+
 :root {
   --teal:       #5cc6bd;  /* (≈) turquesa del panel derecho */
   --teal-dark:  #2a9d96;  /* (≈) acentos */
@@ -31,7 +26,7 @@ html, body {
   background: var(--teal);
   transition: background-color .8s ease .4s;
 }
-.viewport.is-open { background: #500f49; }
+.viewport.is-open { background: #ffffff; }
 
 .canvas {
   --s: 1;
@@ -46,7 +41,7 @@ html, body {
   transform-origin: center center;
 }
 
-/* ---------- Pantalla 2: datos del evento (iPhone 17 - 2, nodo 10:8) ---------- */
+/* ---------- Pantalla 2: datos del evento ---------- */
 .invitation {
   position: absolute;
   inset: 0;
@@ -120,10 +115,20 @@ html, body {
 }
 
 /* Barra inferior */
-.footer-bar { position: absolute; left: 1px; top: 824px; width: 401px; height: 40px; background: #fff; }
+
+.footer-bar {
+  position: absolute;
+  left: 1px;
+  bottom: 0;
+  width: 401px;
+  height: 40px;
+  background: #fff;
+}
+
 .footer-txt {
   position: absolute;
-  left: 112px; top: 835px;
+  left: 112px;
+  bottom: 11px;
   font: 400 14px/19px "Abyssinica SIL", "Noto Serif Ethiopic", Georgia, serif;
   color: #37002f;
   white-space: nowrap;
