@@ -1,6 +1,14 @@
+/* =====================================================================
+   DATOS A COMPLETAR
+   - whatsapp: número de quien envía la invitación, con código de país y sin
+     "+", espacios ni guiones. Celular de Argentina: 549 + código de área
+     (sin 0) + número (sin 15). Ejemplo con formato: 5492970000000
+   - mensaje: texto que le llega ya escrito a esa persona cuando alguien
+     toca "confirmar asistencia".
+   ===================================================================== */
 var INVITACION = {
   whatsapp: '5492974723186',
-  mensaje: '¡Hola! Quiero confirmar la asistencia de _nombre_ al cumple de Amelia'
+  mensaje: '¡Hola! Quiero confirmar la asistencia de _nombre_ al cumple de Amelia (13 de diciembre)'
 };
 
 (function () {
@@ -28,24 +36,14 @@ var INVITACION = {
       console.warn('No se pudo cargar la canción: guardala como assets/aladdin.mp3');
     });
   }
-// Escala el lienzo para ocupar todo el ancho de la pantalla
-function fit() {
-  var ancho = document.documentElement.clientWidth || window.innerWidth;
 
-  // La escala depende solamente del ancho
-  var s = Math.min(ancho / W, 1.5);
-
-  canvas.style.setProperty('--s', s);
-}
-
-fit();
-
-window.addEventListener('resize', fit);
-window.addEventListener('orientationchange', fit);
-
-if (window.visualViewport) {
-  window.visualViewport.addEventListener('resize', fit);
-}
+  // Escala el lienzo de 402 × 874 para que entre completo en la pantalla
+  function fit() {
+    var s = Math.min(window.innerWidth / W, window.innerHeight / H, 1.5);
+    canvas.style.setProperty('--s', s);
+  }
+  fit();
+  window.addEventListener('resize', fit);
 
   function open() {
     if (canvas.classList.contains('is-open')) return;

@@ -1,3 +1,9 @@
+/*
+  Lienzo de diseño: iPhone 17, 402 × 874 px (Figma nodo 8:3).
+  Todo se posiciona con las coordenadas del diseño y el lienzo entero
+  se escala para entrar en cualquier pantalla.
+  Los colores marcados (≈) están estimados: reemplazalos por los de Figma si querés el valor exacto.
+*/
 :root {
   --teal:       #5cc6bd;  /* (≈) turquesa del panel derecho */
   --teal-dark:  #2a9d96;  /* (≈) acentos */
@@ -465,36 +471,46 @@ html, body {
 }
 
 
-/* ==========================================
-   ADAPTACIÓN PARA DISPOSITIVOS MÓVILES
-   ========================================== */
+/* =====================================================================
+   ADAPTACIÓN A PANTALLAS MÓVILES
+   El diseño conserva su lienzo original de 402 × 874 px. script.js
+   calcula una escala proporcional para que entre completo en cada pantalla.
+   ===================================================================== */
 
-html {
-  width: 100%;
-  min-width: 0;
-  height: 100%;
-}
-
+html,
 body {
   width: 100%;
   min-width: 0;
-  height: 100%;
-  overflow: hidden;
-  -webkit-text-size-adjust: 100%;
-  text-size-adjust: 100%;
+  min-height: 100%;
 }
 
 .viewport {
   width: 100%;
-  height: 100vh;
-  height: 100dvh;
+  height: 100vh;  /* respaldo para navegadores antiguos */
+  height: 100dvh; /* altura visible real en navegadores móviles actuales */
   overflow: hidden;
-  touch-action: manipulation;
+  overscroll-behavior: none;
 }
 
 .canvas {
+  flex: none;
   max-width: none;
   max-height: none;
-  flex-shrink: 0;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
 }
 
+/* Mejora la respuesta de los controles táctiles. */
+.seal,
+.btn {
+  touch-action: manipulation;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+/* El lienzo se reduce proporcionalmente en pantallas bajas u horizontales. */
+@media (max-height: 600px), (orientation: landscape) and (max-width: 900px) {
+  .viewport {
+    min-height: 0;
+  }
+}
