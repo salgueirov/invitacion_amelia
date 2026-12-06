@@ -28,23 +28,21 @@ var INVITACION = {
       console.warn('No se pudo cargar la canción: guardala como assets/aladdin.mp3');
     });
   }
-
+// Escala el lienzo para ocupar todo el ancho de la pantalla
 function fit() {
   var ancho = document.documentElement.clientWidth || window.innerWidth;
-  var alto = document.documentElement.clientHeight || window.innerHeight;
 
-  var s = Math.min(ancho / W, alto / H, 1.5);
+  // La escala depende solamente del ancho
+  var s = Math.min(ancho / W, 1.5);
 
   canvas.style.setProperty('--s', s);
 }
 
 fit();
 
-// Recalcula el tamaño al cambiar la pantalla
 window.addEventListener('resize', fit);
 window.addEventListener('orientationchange', fit);
 
-// También contempla cambios en el área visible del navegador móvil
 if (window.visualViewport) {
   window.visualViewport.addEventListener('resize', fit);
 }
