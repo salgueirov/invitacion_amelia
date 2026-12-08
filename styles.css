@@ -47,7 +47,7 @@ html, body {
   inset: 0;
   overflow: hidden;
   /* degradado de fondo del diseño: #cf56b5 → #7f2171 → #500f49 (solo asoma en la esquina inferior izquierda) */
-  background: #ffffff;
+  background: linear-gradient(159.6deg, #cf56b5 653px, #7f2171 748px, #500f49 824px);
   visibility: hidden;
   opacity: 0;
   transform: scale(.96);
@@ -447,17 +447,19 @@ html, body {
 .canvas.is-open .img-alfombra { animation: carpet-float 4.8s ease-in-out 1.4s infinite; }
 
 /* 4) Aro que sale de cada botón (invita a tocar) */
+
 @keyframes ping {
   0%       { opacity: 0;  transform: scale(1); }
   10%      { opacity: .8; }
-  70%,100% { opacity: 0;  transform: scale(1.6); }
+  70%,100% { opacity: 0;  transform: scale(1.3); }   /* crece hasta justo antes del texto curvo */
 }
 .btn::before {
   content: "";
   position: absolute;
-  left: 50%; top: 50%;
+  /* misma caja que el ícono (.ring): el aro nace exactamente sobre él y crece desde su centro */
+  left: 23.5px; top: 23.5px;
   width: 61px; height: 61px;
-  margin: -30.5px 0 0 -30.5px;
+  box-sizing: border-box;
   border: 2px solid #e8c544;
   border-radius: 50%;
   opacity: 0;
